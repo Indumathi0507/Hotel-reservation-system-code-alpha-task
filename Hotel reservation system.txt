@@ -1,0 +1,95 @@
+import java.util.*;
+
+class Room {
+    int roomNumber;
+    String type;
+    boolean isBooked;
+
+    Room(int roomNumber, String type) {
+        this.roomNumber = roomNumber;
+        this.type = type;
+        this.isBooked = false;
+    }
+}
+
+class Hotel {
+    ArrayList<Room> rooms = new ArrayList<>();
+
+    Hotel() {
+        rooms.add(new Room(101, "Standard"));
+        rooms.add(new Room(102, "Standard"));
+        rooms.add(new Room(201, "Deluxe"));
+        rooms.add(new Room(202, "Deluxe"));
+        rooms.add(new Room(301, "Suite"));
+    }
+
+    void showAvailableRooms() {
+        System.out.println("\nAvailable Rooms:");
+        for (Room r : rooms) {
+            if (!r.isBooked) {
+                System.out.println("Room " + r.roomNumber + " - " + r.type);
+            }
+        }
+    }
+
+    void bookRoom(int roomNo) {
+        for (Room r : rooms) {
+            if (r.roomNumber == roomNo && !r.isBooked) {
+                r.isBooked = true;
+                System.out.println("Room " + roomNo + " booked successfully!");
+                System.out.println("Payment Successful ✅");
+                return;
+            }
+        }
+        System.out.println("Room not available!");
+    }
+
+    void cancelRoom(int roomNo) {
+        for (Room r : rooms) {
+            if (r.roomNumber == roomNo && r.isBooked) {
+                r.isBooked = false;
+                System.out.println("Booking cancelled for room " + roomNo);
+                return;
+            }
+        }
+        System.out.println("No booking found!");
+    }
+}
+
+public class HotelReservationSystem {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Hotel hotel = new Hotel();
+
+        while (true) {
+            System.out.println("\n--- Hotel Reservation System ---");
+            System.out.println("1. View Available Rooms");
+            System.out.println("2. Book Room");
+            System.out.println("3. Cancel Booking");
+            System.out.println("4. Exit");
+            System.out.print("Choose option: ");
+
+            int choice = sc.nextInt();
+
+            switch (choice) {
+                case 1:
+                    hotel.showAvailableRooms();
+                    break;
+                case 2:
+                    System.out.print("Enter Room Number to Book: ");
+                    hotel.bookRoom(sc.nextInt());
+                    break;
+                case 3:
+                    System.out.print("Enter Room Number to Cancel: ");
+                    hotel.cancelRoom(sc.nextInt());
+                    break;
+                case 4:
+                    System.out.println("Thank you for using the system!");
+                    sc.close();
+                    return;
+                default:
+                    System.out.println("Invalid choice!");
+            }
+        }
+    }
+}
